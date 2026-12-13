@@ -10,6 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { inlineSchema } from './schema_literal.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const APP_URL = process.env.HEPTABASE_APP_URL || 'https://app.heptabase.com/'
@@ -133,12 +134,17 @@ async function resolveUpstreamSchema() {
     const mainBundle = await fetchText(mainUrl)
     if (!mainBundle.response.ok) throw new Error(`Heptabase main bundle returned ${mainBundle.response.status}`)
 
-    const chunkInfo = resolveSchemaChunk(mainBundle.body)
-    const chunkUrl = new URL(chunkInfo.chunkPath, mainUrl).href
-    const chunk = await fetchText(chunkUrl)
-    if (!chunk.response.ok) throw new Error(`Heptabase schema chunk returned ${chunk.response.status}`)
-
-    const schemaVersion = resolveSchemaVersion(chunk.body, chunkInfo.exportAlias)
+    let chunkUrl
+    let schemaVersion = inlineSchema(mainBundle.body)
+    if (schemaVersion === null) {
+        const baseApi = mainBundle.body.match(/(?:from|import)[`"']([^`"']*baseApi[^`"']*\.js)[`"']/)?.[1]
+        const info = baseApi ? null : resolveSchemaChunk(mainBundle.body)
+        chunkUrl = new URL(baseApi || info.chunkPath, mainUrl).href
+        const chunk = await fetchText(chunkUrl)
+        if (!chunk.response.ok) throw new Error(`Heptabase schema chunk returned ${chunk.response.status}`)
+        schemaVersion = info ? resolveSchemaVersion(chunk.body, info.exportAlias) : inlineSchema(chunk.body)
+        if (schemaVersion === null) throw new Error('Missing schema in baseApi')
+    }
     const apiCheck = await fetchText(API_URL, {
         method: 'POST',
         headers: {

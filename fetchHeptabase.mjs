@@ -14,6 +14,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { readSnapshot } from './scripts/snapshot.mjs'
 
 // ─── Configuration ────────────────────────────────────────────────────────────
 
@@ -23,7 +24,8 @@ const ABOUT_CARD_TITLE = 'About'                 // which card becomes index.md
 const UNCATEGORIZED = '其他'                  // fallback folder name
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const CONTENT_DIR = path.join(__dirname, 'content')
+const release = process.env.SELFHOST_SNAPSHOT
+const CONTENT_DIR = release ? path.resolve(release, 'markdown') : path.join(__dirname, 'content')
 const STATIC_DIR = path.join(__dirname, 'quartz', 'static')
 const BLOG_PUBLIC = path.join(__dirname, '..', 'Heptabase_blog', 'public')
 
@@ -94,7 +96,8 @@ async function fetchCards(cardIds) {
  * sanitizeFolderName: strip characters invalid in Windows/Linux path names
  */
 function sanitizeFolderName(name) {
-    return name.replace(/[\\/:*?"<>|]/g, '').trim() || UNCATEGORIZED
+    const folder = name.replace(/[\\/:*?"<>|]/g, '').trim()
+    return !folder || folder.startsWith('.') ? UNCATEGORIZED : folder
 }
 
 function tiptapToMarkdown(node, cardPathMap = {}, depth = 0) {
@@ -321,7 +324,8 @@ async function main() {
     // copyIconsIfExists()
 
     // ── Step 1: Whiteboard structure ──
-    const structure = await fetchWhiteboardStructure(WHITEBOARD_UUID)
+    const snapshot = release ? readSnapshot(release) : null
+    const structure = snapshot ? snapshot.structure : await fetchWhiteboardStructure(WHITEBOARD_UUID)
     const accessMap = structure?.accessibleObjectMap || {}
     const sections = accessMap.section || {}   // sectionId → {id, title, ...}
     const cardInstances = accessMap.cardInstance || {}   // instanceId → {id, cardId, ...}
@@ -352,8 +356,8 @@ async function main() {
 
     console.log('📥 Fetching card contents...')
     const CHUNK = 50
-    let allCardsMap = {}
-    for (let i = 0; i < cardIds.length; i += CHUNK) {
+    const allCardsMap = snapshot ? snapshot.cards : {}
+    for (let i = 0; !snapshot && i < cardIds.length; i += CHUNK) {
         const chunk = cardIds.slice(i, i + CHUNK)
         const result = await fetchCards(chunk)
         Object.assign(allCardsMap, result)
@@ -389,8 +393,8 @@ async function main() {
             fs.rmSync(full, { recursive: true, force: true })
         }
     }
-    clearDir(CONTENT_DIR)
-    console.log('🗑️  Cleared content/')
+    if (snapshot) fs.mkdirSync(CONTENT_DIR)
+    else clearDir(CONTENT_DIR)
 
     // ── Step 5: Write markdown files ──
     let written = 0
@@ -407,6 +411,7 @@ async function main() {
                 const doc = JSON.parse(card.content)
                 bodyMd = tiptapToMarkdown(doc, cardPathMap)
             } catch (e) {
+                if (snapshot) throw e
                 console.warn(`   ⚠️  ${card.title}: ${e.message}`)
             }
         }

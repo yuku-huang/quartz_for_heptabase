@@ -16,7 +16,7 @@ const config: QuartzConfig = {
       provider: "plausible",
     },
     locale: "zh-TW",
-    baseUrl: "yuku-huang.github.io/quartz_for_heptabase",  // ← 部署後請改成你的實際網域
+    baseUrl: process.env.GARDEN_BASE_URL || "yuku-huang.github.io/quartz_for_heptabase",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
@@ -89,7 +89,7 @@ const config: QuartzConfig = {
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
       // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      ...(process.env.GARDEN_PREVIEW === "1" ? [] : [Plugin.CustomOgImages()]),
     ],
   },
 }

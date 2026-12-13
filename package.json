@@ -12,6 +12,9 @@
     "url": "https://github.com/jackyzha0/quartz.git"
   },
   "scripts": {
+    "preview": "node scripts/preview.mjs --serve",
+    "build:preview": "node scripts/preview.mjs",
+    "test:snapshot": "node --test scripts/snapshot.test.mjs",
     "quartz": "./quartz/bootstrap-cli.mjs",
     "docs": "npx quartz build --serve -d docs",
     "check": "tsc --noEmit && npx prettier . --check",
