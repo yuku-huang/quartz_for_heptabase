@@ -1,6 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { validateSnapshot } from './snapshot.mjs'
+import { validateSnapshot, publishedImage } from './snapshot.mjs'
+test('shared pictures resolve outside the garden prefix', () => {
+    assert.equal(publishedImage('/blog/assets/photo.jpg','example.org/garden'), 'https://example.org/blog/assets/photo.jpg')
+    assert.equal(publishedImage('https://example.org/original.png'), 'https://example.org/original.png')
+    assert.throws(() => publishedImage('/blog/assets/photo.jpg'), /Missing garden base/)
+})
 const a = { id: '10000000-0000-4000-8000-000000000001', title: 'About', content: '{"type":"doc"}' }
 const b = { ...a, id: '10000000-0000-4000-8000-000000000002', title: 'Story' }
 const structure = { accessibleObjectMap: { cardInstance: [a,a,b].map(c => ({cardId:c.id})) } }

@@ -14,7 +14,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { readSnapshot } from './scripts/snapshot.mjs'
+import { readSnapshot, publishedImage } from './scripts/snapshot.mjs'
 
 // ─── Configuration ────────────────────────────────────────────────────────────
 
@@ -194,7 +194,8 @@ function tiptapToMarkdown(node, cardPathMap = {}, depth = 0) {
             const src = node.attrs?.src || ''
             const alt = node.attrs?.alt || ''
             if (!src) return ''
-            return `![${alt}](${src})\n\n`
+            const url = release ? publishedImage(src, process.env.GARDEN_BASE_URL) : src
+            return `![${alt}](${url})\n\n`
         }
 
         case 'video': {

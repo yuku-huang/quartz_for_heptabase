@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+// Quartz resolves bare paths under /garden/. Cached media lives beside it.
+export function publishedImage(src, base) {
+    if (!src.startsWith('/blog/assets/')) return src
+    if (!base) throw new Error('Missing garden base for published assets')
+    return new URL(src, 'https://' + base).href
+}
+
 export function validateSnapshot(structure, payload) {
     const instances = Object.values(structure?.accessibleObjectMap?.cardInstance ?? {})
     const ids = new Set(instances.map(row => row.cardId))

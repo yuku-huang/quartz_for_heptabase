@@ -7,6 +7,8 @@ npm ci
 npm run preview
 ```
 
+若 8080 或 3001 已有其他服務，請設定環境變數 `PREVIEW_PORT` 和 `PREVIEW_WS_PORT` 為可用的連接埠，再執行預覽。
+
 開啟 http://localhost:8080/ 。只要產生靜態預覽可執行 `npm run build:preview`，成果位於 `public/`。不需 Heptabase 帳號、環境金鑰或正式主機。預覽使用庫內既有樣本，非線上最新快照，略過社群分享圖生成。不要用 `fetch-hepta` 或 `build-with-hepta` 來預覽，舊版直接匯入命令會重建 content 目錄。
 
 | 要修改的部分 | 程式入口 |
