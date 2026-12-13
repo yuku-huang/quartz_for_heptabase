@@ -1,0 +1,238 @@
+@use "../../styles/variables.scss" as *;
+
+// ── 思考花園（品牌方向 B：羽空）───────────────────────────────
+// 天空藍是主色，日落橘只用在重點。顏色集中在這裡，換品牌只改這段。
+:root {
+  --g-sky: #3f86de;
+  --g-sky-deep: #17407a;
+  --g-sun: #ff7a59;
+  --g-line: #dbe6f3;
+}
+:root[saved-theme="dark"] {
+  --g-line: #2a3a52;
+}
+
+.g-stage {
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  padding: 0 0.55rem;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-family: var(--bodyFont);
+  &.g-seed {
+    background: #e6f4dc;
+    color: #3d6b1d;
+  }
+  &.g-grow {
+    background: #fff0d6;
+    color: #8a5a12;
+  }
+  &.g-tree {
+    background: #dceaff;
+    color: #1f4f93;
+  }
+}
+
+.garden-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.25rem 0 0;
+}
+.g-theme-chip {
+  font-size: 0.8rem;
+  color: var(--darkgray);
+  border: 1px solid var(--g-line);
+  border-radius: 99px;
+  padding: 0 0.6rem;
+}
+
+.garden-home {
+  .g-sky {
+    background: var(--g-sky);
+    color: #fff;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 2rem 2rem 1.5rem;
+    margin: 0.5rem 0 2rem;
+    overflow: hidden;
+    @media all and ($mobile) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.5rem 1.25rem 0.5rem;
+    }
+  }
+  .g-kicker {
+    margin: 0 0 0.75rem;
+    font-family: var(--headerFont);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  blockquote {
+    margin: 0;
+    border-left: 3px solid #ffb59f;
+    padding-left: 1rem;
+    font-family: var(--headerFont);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #fff;
+  }
+  .g-sky a.g-src {
+    display: block;
+    color: #fff;
+    opacity: 0.85;
+    font-family: var(--bodyFont);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    background: none;
+  }
+  .g-feather {
+    width: 100%;
+    max-height: 260px;
+  }
+  .g-block {
+    margin: 0 0 2.25rem;
+    h2 {
+      margin: 0 0 0.25rem;
+    }
+  }
+  .g-note {
+    margin: 0 0 1rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+  .g-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--g-line);
+      @media all and ($mobile) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        .g-date {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+    a {
+      font-family: var(--headerFont);
+      font-size: 1.1rem;
+      background: none;
+    }
+  }
+  .g-date {
+    color: var(--gray);
+    font-size: 0.85rem;
+  }
+  .g-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .g-theme {
+    border: 1px solid var(--g-line);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    &[open] {
+      grid-column: 1 / -1;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      min-height: 44px;
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+    ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.1rem;
+      columns: 2 16rem;
+    }
+    li {
+      break-inside: avoid;
+      margin-bottom: 0.35rem;
+    }
+    li .g-stage {
+      margin-left: 0.4rem;
+    }
+  }
+  .g-theme-name {
+    display: block;
+    font-family: var(--headerFont);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--dark);
+  }
+  .g-theme-meta {
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+  .g-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border: 1px solid var(--g-line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    @media all and ($mobile) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    > div {
+      padding: 0.9rem 1.1rem;
+      font-family: var(--headerFont);
+    }
+  }
+  .g-pair-topic {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.5rem 1.1rem 0;
+    font-weight: 700;
+  }
+  .g-pair-old {
+    background: var(--highlight);
+  }
+  .g-yr {
+    display: block;
+    color: var(--g-sun);
+    font: 700 0.85rem var(--bodyFont);
+  }
+  .g-pair .g-src {
+    display: block;
+    font: 0.8rem var(--bodyFont);
+    margin-top: 0.3rem;
+  }
+  .g-about-head {
+    margin-top: 0.5rem;
+  }
+}
+
+.garden-related {
+  h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 0.45rem;
+    line-height: 1.4;
+  }
+  .g-stage {
+    margin-left: 0.35rem;
+    vertical-align: 1px;
+  }
+}

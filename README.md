@@ -19,6 +19,16 @@ npm run preview
 
 保留既有文章網址、子路徑部署、內文關聯與圖片可讀性。桌機及手機各測一次。交付可編輯原始碼、改動檔名、預覽方法與未測項。只提交前端變更，實際推送以羽空授權為準。公開庫的分支也能公開讀取，私人草稿和原始對話請另外交回，勿提交。
 
+## 思考花園層（2026-12 改版）
+
+| 要修改的部分 | 位置 |
+| --- | --- |
+| 主題分類、成熟度、首頁引言、新舊觀點並排 | [quartz/garden/catalog.ts](quartz/garden/catalog.ts) |
+| 首頁、文章標記、同主題側欄 | [quartz/components/garden](quartz/components/garden) |
+| 品牌色（天空藍、日落橘） | [garden.scss](quartz/components/garden/garden.scss) 開頭與 [設定](quartz.config.ts) 的 theme |
+
+新文章不在 catalog 也能正常顯示，只是沒有主題與成熟度。對應方式是卡片 ID 前 8 碼，不影響網址。
+
 ## 正式內容如何進來
 
 營運端在每次建置前設定 `SELFHOST_SNAPSHOT` 為全新發布目錄，以 `node fetchHeptabase.mjs` 將同一批公開白板的 structure.json 與 snapshot.json 轉成該目錄下的 markdown/。這條路徑不會呼叫上游或清空庫內文章。首頁為 index，其他頁保留原有「分區／卡片識別碼」格式。用 `GARDEN_BASE_URL` 提供不含協定的網域與前綴。匯入檢查可執行 `npm run test:snapshot`。匯入、同步、正式網址和發布流程由維護端負責，前端開發無須修改。

@@ -23,6 +23,9 @@ import Breadcrumbs from "./Breadcrumbs"
 import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
+import GardenHome from "./garden/GardenHome"
+import GardenMeta from "./garden/GardenMeta"
+import GardenRelated from "./garden/GardenRelated"
 
 export {
   ArticleTitle,
@@ -50,4 +53,7 @@ export {
   Comments,
   Flex,
   ConditionalRender,
+  GardenHome,
+  GardenMeta,
+  GardenRelated,
 }

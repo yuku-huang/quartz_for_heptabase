@@ -27,8 +27,9 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
+      "Heptabase 白板":
+        "https://app.heptabase.com/p/whiteboard/946f23a3-75ef-48e3-8e7b-35c2376f2559",
+      Quartz: "https://github.com/jackyzha0/quartz",
     },
   }),
 }
@@ -40,9 +41,18 @@ export const defaultContentPageLayout: PageLayout = {
       component: Component.Breadcrumbs(),
       condition: (page) => page.fileData.slug !== "index",
     }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
+    // 首頁：天空引言帶、最近的想法、主題（只在 index 顯示）
+    Component.GardenHome(),
+    Component.ConditionalRender({
+      component: Component.ArticleTitle(),
+      condition: (page) => page.fileData.slug !== "index",
+    }),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => page.fileData.slug !== "index",
+    }),
+    // 成熟度與主題（資料來源 quartz/garden/catalog.ts）
+    Component.GardenMeta(),
   ],
   left: [
     Component.PageTitle(),
@@ -64,8 +74,9 @@ export const defaultContentPageLayout: PageLayout = {
   right: [
     // 目錄在關係圖譜上方
     Component.DesktopOnly(Component.TableOfContents()),
-    Component.Graph(),
+    Component.GardenRelated(),
     Component.Backlinks(),
+    Component.Graph(),
   ],
 }
 
