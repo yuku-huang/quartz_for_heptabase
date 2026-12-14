@@ -2,6 +2,8 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { FullSlug, resolveRelative } from "../../util/path"
 import {
   achievements,
+  altFrontend,
+  altUrlOf,
   gardenInfo,
   guild,
   heroLine,
@@ -273,6 +275,13 @@ export default (() => {
           </section>
         )}
         <h2 class="g-px g-about-head">關於我</h2>
+        {altUrlOf("index") && (
+          <p class="g-note">
+            <a class="external g-switch" href={altUrlOf("index")} rel="noopener">
+              {altFrontend.label.replace("這篇", "這一頁")} ↗
+            </a>
+          </p>
+        )}
       </div>
     )
   }

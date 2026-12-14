@@ -261,3 +261,36 @@ export function parseAchievements(text: string | undefined): Achievement[] {
   }
   return out
 }
+
+/**
+ * 另一個前端（數字花園，/blog/post）。兩邊都是同一個 Heptabase 帳號的卡片，只是呈現方式不同。
+ * 這裡產生「換到數字花園看這篇」的連結；反方向由數字花園連到 Quartz 的 static/go.html?id=<卡片ID>。
+ * base 可用環境變數 GARDEN_ALT_BASE 改掉；設成空字串就不顯示連結。
+ * 注意：這個主機在 Tailscale 網域上，沒開 Funnel 時只有自己的裝置連得到。
+ */
+export const altFrontend = {
+  label: "換到數字花園看這篇",
+  base: process.env.GARDEN_ALT_BASE ?? "https://yuku-precision-tower-7910.tail3b8671.ts.net",
+  path: "/blog/post",
+  aboutId: "d47a1427-3c90-4ce2-9bf3-b7fab60cb05e",
+}
+
+const uuidRe = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** 這一頁對應的 Heptabase 卡片 ID（首頁是 About） */
+export function cardIdOf(slug: string | undefined): string | undefined {
+  if (!slug) return undefined
+  if (slug === "index") return altFrontend.aboutId
+  return slug.match(uuidRe)?.[0]
+}
+
+/** 同一張卡在數字花園的網址；沒有設定或找不到 ID 時回傳 undefined */
+export function altUrlOf(slug: string | undefined): string | undefined {
+  const id = cardIdOf(slug)
+  if (!id || !altFrontend.base) return undefined
+  const q = new URLSearchParams()
+  if (id !== altFrontend.aboutId) q.append("note-id", altFrontend.aboutId)
+  q.append("note-id", id)
+  q.append("active-note-id", id)
+  return `${altFrontend.base.replace(/\/$/, "")}${altFrontend.path}?${q.toString()}`
+}

@@ -19,13 +19,15 @@ npm run preview
 
 保留既有文章網址、子路徑部署、內文關聯與圖片可讀性。桌機及手機各測一次。交付可編輯原始碼、改動檔名、預覽方法與未測項。只提交前端變更，實際推送以羽空授權為準。公開庫的分支也能公開讀取，私人草稿和原始對話請另外交回，勿提交。
 
-## 思考花園層（2026-12 改版）
+## 思考花園層（2026-12 改版，品牌 C「人生 Online」）
+
+接手先看 `START_HERE.md`、`ARCHITECTURE.md`、`AGENT_CONTEXT/`。品牌規則在 `docs/garden/brand-c.md`；其他前端連進來用 `static/go.html?id=<卡片ID>`。
 
 | 要修改的部分 | 位置 |
 | --- | --- |
 | 主題分類、成熟度、首頁引言、新舊觀點並排 | [quartz/garden/catalog.ts](quartz/garden/catalog.ts) |
 | 首頁、文章標記、同主題側欄 | [quartz/components/garden](quartz/components/garden) |
-| 品牌色（天空藍、日落橘） | [garden.scss](quartz/components/garden/garden.scss) 開頭與 [設定](quartz.config.ts) 的 theme |
+| 品牌色（鈷藍、檸檬黃、珊瑚紅） | [garden.scss](quartz/components/garden/garden.scss) 開頭與 [設定](quartz.config.ts) 的 theme |
 
 新文章不在 catalog 也能正常顯示，只是沒有主題與成熟度。對應方式是卡片 ID 前 8 碼，不影響網址。
 
