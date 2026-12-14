@@ -7,6 +7,7 @@
  * - 之後若改由 Heptabase 標籤匯出，請保留同樣的資料形狀（見 AGENT_CONTEXT/07_DATA_SCHEMA.md）。
  *
  * 成熟度沿用作者自己的記號：🌲 相對完整、🪴 編寫中、🌱 種子（只有一兩句或空白）。
+ * 品牌方向 C「人生 Online」：文章是「任務紀錄」，成熟度是「任務狀態」，主題是「世界地圖」上的區域。
  */
 
 export type Stage = "seed" | "grow" | "tree"
@@ -21,8 +22,8 @@ export interface Theme {
 
 export const stages: Record<Stage, { label: string; mark: string }> = {
   seed: { label: "種子", mark: "🌱" },
-  grow: { label: "長葉", mark: "🪴" },
-  tree: { label: "成樹", mark: "🌲" },
+  grow: { label: "編寫中", mark: "🪴" },
+  tree: { label: "相對完整", mark: "🌲" },
 }
 
 export const themes: Theme[] = [
@@ -174,4 +175,89 @@ export const viewPairs = {
       now: { year: "2026", text: "你的知識不需要管理，你的經歷才要", from: "75daeecd" },
     },
   ],
+}
+
+/** 首頁副標：作者原文，出處〈第一章 生存智慧〉 */
+export const heroLine = {
+  text: "我會如何玩人生online",
+  sourcePrefix: "733c5e19",
+  fallbackPrefix: "fa6a8f84",
+}
+
+/** 主線關卡：系列《像個小孩一樣活著》。locked 表示還沒公開。 */
+export const mainQuest: {
+  chapter: string
+  title: string
+  prefix?: string
+  fallbackPrefix?: string
+  locked?: boolean
+}[] = [
+  { chapter: "第零章", title: "故事的起點：我是誰?", prefix: "c95b2ecf" },
+  {
+    chapter: "第一章",
+    title: "生存智慧：我如何面對世界",
+    prefix: "733c5e19",
+    fallbackPrefix: "fa6a8f84",
+  },
+  { chapter: "第二章", title: "回到真實世界 - 人生主動性", prefix: "01bba1fe" },
+  { chapter: "第三章", title: "人生可能性", prefix: "f3243ce9" },
+  { chapter: "第四章", title: "真實活著", locked: true },
+]
+
+/** 公會：人生有限公司。只列作者自己的卡，不替公司編職位。 */
+export const guild = {
+  name: "人生有限公司",
+  opened: "2026-11-30",
+  prefixes: ["3719bb27", "01111ae8"],
+}
+
+/**
+ * 成就牆：建置時直接讀〈我的無聊成就表〉的原文，不另外抄一份。
+ * - 「年份 + 空白 + 內容」的行算一個成就；✨ 是作者自己標的重點成就。
+ * - 「May happen」之後的行顯示為未解鎖。
+ * - hideOnHome 裡的字詞不在首頁放大（原卡照樣公開），屬於比較私人的事。
+ */
+export const achievements = {
+  sourcePrefix: "75bf2bb0",
+  lockedMarker: "May happen",
+  hideOnHome: ["諮商"],
+}
+
+export interface Achievement {
+  when: string
+  text: string
+  star: boolean
+  locked: boolean
+}
+
+export function parseAchievements(text: string | undefined): Achievement[] {
+  if (!text) return []
+  const out: Achievement[] = []
+  let locked = false
+  const unescape = (t: string) =>
+    t
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#0?39;/g, "'")
+      .replace(/&amp;/g, "&")
+  for (const raw of unescape(text).split("\n")) {
+    const line = raw.trim()
+    if (!line) continue
+    if (line.includes(achievements.lockedMarker)) {
+      locked = true
+      continue
+    }
+    const m = line.match(/^(20\d\d)(年)?(-\S+)?\s+(.+)$/)
+    if (!m) continue
+    const body = m[4].trim()
+    if (achievements.hideOnHome.some((w) => body.includes(w))) continue
+    out.push({
+      when: `${m[1]}${m[3] ?? ""}`,
+      text: body.replace(/^✨\s*/, ""),
+      star: body.startsWith("✨"),
+      locked,
+    })
+  }
+  return out
 }

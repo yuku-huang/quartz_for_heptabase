@@ -48,6 +48,11 @@ export default (() => {
             {cfg.theme.typography.title && (
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
             )}
+            {/* 思考花園 C 版：DotGothic16 像素字整套載入，給關卡、成就等短標籤用 */}
+            <link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
+            />
           </>
         )}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />

@@ -1,226 +1,363 @@
 @use "../../styles/variables.scss" as *;
 
-// ── 思考花園（品牌方向 B：羽空）───────────────────────────────
-// 天空藍是主色，日落橘只用在重點。顏色集中在這裡，換品牌只改這段。
+// 品牌方向 C「人生 Online」：鈷藍底、白字、檸檬黃強調、珊瑚紅點綴。
+// 白色面板＋深藍硬陰影＝像素遊戲的對話框。顏色只在這裡定，其他地方用變數。
 :root {
-  --g-sky: #3f86de;
-  --g-sky-deep: #17407a;
-  --g-sun: #ff7a59;
-  --g-line: #dbe6f3;
-}
-:root[saved-theme="dark"] {
-  --g-line: #2a3a52;
+  --g-ink: #14205e;
+  --g-panel: #ffffff;
+  --g-panel-text: #14205e;
+  --g-muted: #5a66a8;
+  --g-lemon: #ffd84a;
+  --g-coral: #ff6b5b;
+  --g-coral-ink: #d1402f;
+  --g-tile: #1a2f9a;
+  --g-tile-line: #6c82f0;
+  --g-lock: #c8cff5;
+  --g-lock-ink: #3b4580;
+  --g-px-font: "DotGothic16", var(--headerFont);
 }
 
+.g-px {
+  font-family: var(--g-px-font);
+  letter-spacing: 0.02em;
+}
+
+// 文章內強調：檸檬黃
+article strong {
+  color: var(--g-lemon);
+}
+
+// ---------- 任務狀態 ----------
 .g-stage {
   display: inline-block;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  padding: 0 0.55rem;
-  border-radius: 99px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  padding: 1px 8px;
+  margin-left: 6px;
+  border: 2px solid var(--g-ink);
+  border-radius: 2px;
+  color: var(--g-ink);
   white-space: nowrap;
-  font-family: var(--bodyFont);
+  vertical-align: middle;
   &.g-seed {
-    background: #e6f4dc;
-    color: #3d6b1d;
+    background: #d9f5c8;
   }
   &.g-grow {
-    background: #fff0d6;
-    color: #8a5a12;
+    background: var(--g-lemon);
   }
   &.g-tree {
-    background: #dceaff;
-    color: #1f4f93;
+    background: #ffffff;
   }
 }
 
 .garden-meta {
+  margin: 0.2rem 0 1rem;
   display: flex;
-  gap: 0.5rem;
-  align-items: center;
   flex-wrap: wrap;
-  margin: 0.25rem 0 0;
+  gap: 8px;
+  align-items: center;
+  .g-stage {
+    margin-left: 0;
+  }
 }
 .g-theme-chip {
   font-size: 0.8rem;
-  color: var(--darkgray);
-  border: 1px solid var(--g-line);
-  border-radius: 99px;
-  padding: 0 0.6rem;
+  padding: 2px 10px;
+  background: var(--g-lemon);
+  color: var(--g-ink);
+  border: 2px solid var(--g-ink);
+  border-radius: 2px;
 }
 
+// ---------- 首頁 ----------
 .garden-home {
-  .g-sky {
-    background: var(--g-sky);
-    color: #fff;
-    border-radius: 18px;
+  margin-bottom: 1.5rem;
+
+  .g-panel {
+    background: var(--g-panel);
+    color: var(--g-panel-text);
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--g-ink);
+    padding: 18px 20px;
+  }
+
+  .g-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: 1fr 200px;
+    gap: 24px;
     align-items: center;
-    padding: 2rem 2rem 1.5rem;
     margin: 0.5rem 0 2rem;
-    overflow: hidden;
-    @media all and ($mobile) {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 1.5rem 1.25rem 0.5rem;
+  }
+  .g-title {
+    font-size: 2.6rem;
+    margin: 0 0 0.3rem;
+    color: var(--g-lemon);
+  }
+  .g-sub {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    .g-src {
+      font-size: 0.85rem;
+      margin-left: 4px;
     }
   }
-  .g-kicker {
-    margin: 0 0 0.75rem;
-    font-family: var(--headerFont);
-    font-size: 1.35rem;
-    font-weight: 700;
-  }
-  blockquote {
-    margin: 0;
-    border-left: 3px solid #ffb59f;
-    padding-left: 1rem;
-    font-family: var(--headerFont);
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: #fff;
-  }
-  .g-sky a.g-src {
-    display: block;
-    color: #fff;
-    opacity: 0.85;
-    font-family: var(--bodyFont);
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
-    background: none;
-  }
-  .g-feather {
+  .g-sprite {
     width: 100%;
-    max-height: 260px;
+    height: auto;
+    image-rendering: pixelated;
   }
+
+  .g-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    font-size: 0.95rem;
+    b {
+      display: block;
+      color: var(--g-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .g-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .g-hp {
+    height: 14px;
+    margin-top: 6px;
+    background: #e3e7fb;
+    border: 2px solid var(--g-ink);
+    i {
+      display: block;
+      height: 100%;
+      background: var(--g-coral);
+    }
+  }
+
   .g-block {
-    margin: 0 0 2.25rem;
+    margin: 2.2rem 0;
     h2 {
-      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+      margin: 0 0 0.2rem;
+      color: var(--g-lemon);
     }
   }
   .g-note {
-    margin: 0 0 1rem;
+    margin: 0 0 0.9rem;
+    font-size: 0.85rem;
     color: var(--gray);
-    font-size: 0.9rem;
   }
+
+  // 主線關卡
+  .g-levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .g-lv {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--g-tile);
+    border: 2px solid var(--g-tile-line);
+    padding: 14px;
+    color: #fff;
+    text-decoration: none;
+    .g-k {
+      color: var(--g-lemon);
+      font-size: 0.9rem;
+    }
+    .g-lv-title {
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .g-stage {
+      align-self: flex-start;
+      margin-left: 0;
+    }
+    &.g-lock {
+      opacity: 0.6;
+      border-style: dashed;
+    }
+    .g-lock-note {
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+  }
+
+  // 最近的存檔
   .g-list {
     list-style: none;
     padding: 0;
     margin: 0;
     li {
-      display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
-      gap: 0.75rem;
-      align-items: baseline;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--g-line);
-      @media all and ($mobile) {
-        grid-template-columns: minmax(0, 1fr) auto;
-        .g-date {
-          grid-column: 1 / -1;
-        }
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--lightgray);
+    }
+    .g-date {
+      display: inline-block;
+      width: 5.5em;
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // 成就牆
+  .g-achs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .g-ach {
+    position: relative;
+    background: var(--g-panel);
+    color: var(--g-panel-text);
+    box-shadow: 4px 4px 0 var(--g-ink);
+    padding: 10px 12px 10px 30px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    &:before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 15px;
+      width: 9px;
+      height: 9px;
+      background: var(--g-lemon);
+      border: 2px solid var(--g-ink);
+      transform: rotate(45deg);
+    }
+    b {
+      display: block;
+      color: var(--g-coral-ink);
+      font-size: 0.75rem;
+    }
+    &.g-lock {
+      background: var(--g-lock);
+      color: var(--g-lock-ink);
+      &:before {
+        background: transparent;
       }
     }
-    a {
-      font-family: var(--headerFont);
-      font-size: 1.1rem;
-      background: none;
-    }
   }
-  .g-date {
-    color: var(--gray);
-    font-size: 0.85rem;
-  }
-  .g-themes {
+
+  // 公會
+  .g-loot {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: 0.75rem;
-    align-items: start;
-  }
-  .g-theme {
-    border: 1px solid var(--g-line);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    &[open] {
-      grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    a {
+      display: block;
+      padding: 12px 14px;
+      background: var(--g-tile);
+      border: 2px solid var(--g-tile-line);
+      color: #fff;
+      font-weight: 600;
     }
+  }
+
+  // 世界地圖
+  .g-world {
+    display: grid;
+    gap: 10px;
+  }
+  .g-region {
+    background: var(--g-tile);
+    border: 2px solid var(--g-tile-line);
+    padding: 10px 14px;
     summary {
       cursor: pointer;
-      list-style: none;
-      min-height: 44px;
-      &::-webkit-details-marker {
-        display: none;
-      }
+      list-style-position: inside;
+    }
+    .g-region-name {
+      color: var(--g-lemon);
+      font-size: 1.05rem;
+      margin-right: 10px;
+    }
+    .g-region-meta {
+      font-size: 0.82rem;
+      color: var(--gray);
     }
     ul {
-      margin: 0.75rem 0 0;
-      padding-left: 1.1rem;
-      columns: 2 16rem;
+      margin: 0.6rem 0 0.2rem;
+      padding-left: 1.2rem;
     }
     li {
-      break-inside: avoid;
-      margin-bottom: 0.35rem;
-    }
-    li .g-stage {
-      margin-left: 0.4rem;
+      margin: 4px 0;
     }
   }
-  .g-theme-name {
-    display: block;
-    font-family: var(--headerFont);
-    font-weight: 700;
-    font-size: 1.15rem;
-    color: var(--dark);
-  }
-  .g-theme-meta {
-    font-size: 0.85rem;
-    color: var(--gray);
-  }
+
+  // 版本更新紀錄（viewPairs，作者同意後才開）
   .g-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    border: 1px solid var(--g-line);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 1rem;
-    @media all and ($mobile) {
-      grid-template-columns: minmax(0, 1fr);
+    margin: 0 0 14px;
+    .g-pair-topic {
+      color: var(--g-lemon);
+      margin: 0 0 6px;
     }
-    > div {
-      padding: 0.9rem 1.1rem;
-      font-family: var(--headerFont);
+    .g-pair-old,
+    .g-pair-new {
+      padding: 8px 12px;
+      margin: 4px 0;
+      font-size: 0.92rem;
+    }
+    .g-pair-old {
+      border-left: 4px solid var(--gray);
+      opacity: 0.85;
+    }
+    .g-pair-new {
+      border-left: 4px solid var(--g-lemon);
+    }
+    .g-yr {
+      font-size: 0.75rem;
+      margin-right: 6px;
+      color: var(--gray);
     }
   }
-  .g-pair-topic {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding: 0.5rem 1.1rem 0;
-    font-weight: 700;
-  }
-  .g-pair-old {
-    background: var(--highlight);
-  }
-  .g-yr {
-    display: block;
-    color: var(--g-sun);
-    font: 700 0.85rem var(--bodyFont);
-  }
-  .g-pair .g-src {
-    display: block;
-    font: 0.8rem var(--bodyFont);
-    margin-top: 0.3rem;
-  }
+
   .g-about-head {
-    margin-top: 0.5rem;
+    color: var(--g-lemon);
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+
+  a.internal {
+    background: transparent;
+  }
+
+  @media all and ($mobile) {
+    .g-hero {
+      grid-template-columns: 1fr;
+    }
+    .g-sprite {
+      max-width: 140px;
+    }
+    .g-title {
+      font-size: 2rem;
+    }
+    .g-loot,
+    .g-stats {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .garden-home .g-lv,
+  .garden-home .g-loot a {
+    transition: transform 0.15s ease;
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// ---------- 側欄：相關任務 ----------
 .garden-related {
   h3 {
     font-size: 1rem;
-    margin: 0.5rem 0;
+    color: var(--g-lemon);
+    margin: 0 0 0.5rem;
   }
   ul {
     list-style: none;
@@ -228,11 +365,7 @@
     margin: 0;
   }
   li {
-    margin-bottom: 0.45rem;
-    line-height: 1.4;
-  }
-  .g-stage {
-    margin-left: 0.35rem;
-    vertical-align: 1px;
+    margin: 6px 0;
+    font-size: 0.9rem;
   }
 }

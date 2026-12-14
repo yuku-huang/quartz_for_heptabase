@@ -4,7 +4,7 @@ import { gardenInfo, stages } from "../../garden/catalog"
 import { byDateAndAlphabetical } from "../PageList"
 import style from "./garden.scss"
 
-/** 側欄：同一個主題的其他文章 */
+/** 側欄（C 版）：同一個區域的其他任務紀錄 */
 export default ((opts?: { limit?: number }) => {
   const limit = opts?.limit ?? 6
   const GardenRelated: QuartzComponent = ({
@@ -22,7 +22,7 @@ export default ((opts?: { limit?: number }) => {
     if (same.length === 0) return null
     return (
       <div class={`garden-related ${displayClass ?? ""}`}>
-        <h3>同一個主題：{theme.name}</h3>
+        <h3 class="g-px">相關任務｜{theme.name}</h3>
         <ul>
           {same.map((f) => {
             const s = gardenInfo(f.slug).stage
