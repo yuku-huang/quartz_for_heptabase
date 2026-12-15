@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>轉到這張卡片｜羽空的卡片盒</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        background: #2340c8;
+        color: #fff;
+        font-family: "Noto Sans TC", sans-serif;
+        padding: 2rem;
+      }
+      a {
+        color: #ffd84a;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="msg">正在找這張卡片…</p>
+    <script>
+      // 用法：static/go.html?id=<Heptabase 卡片 ID>（給數字花園等其他前端連過來用）
+      // 讀 contentIndex.json，找出網址結尾是這個 ID 的頁面再轉過去；找不到就回首頁。
+      ;(async () => {
+        const msg = document.getElementById("msg")
+        const id = (new URLSearchParams(location.search).get("id") || "").trim().toLowerCase()
+        const home = "../"
+        if (!/^[0-9a-f-]{8,36}$/.test(id)) {
+          msg.innerHTML = '網址少了卡片 ID。<a href="' + home + '">回首頁</a>'
+          return
+        }
+        try {
+          const res = await fetch("./contentIndex.json")
+          const index = await res.json()
+          const slug = Object.keys(index).find((s) => s.toLowerCase().endsWith(id))
+          if (id.startsWith("d47a1427")) return location.replace(home)
+          if (slug)
+            return location.replace("../" + slug.split("/").map(encodeURIComponent).join("/"))
+          msg.innerHTML =
+            'Quartz 這邊還沒有這張卡片（可能還沒公開，或還沒同步）。<a href="' +
+            home +
+            '">回首頁</a>'
+        } catch (e) {
+          msg.innerHTML = '讀不到文章索引。<a href="' + home + '">回首頁</a>'
+        }
+      })()
+    </script>
+  </body>
+</html>
